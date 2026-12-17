@@ -53,9 +53,9 @@ body {
     padding: 0 24px;
 }
 
-/* Navbar */
+/* Navbar - tighter spacing */
 header {
-    padding: 28px 0;
+    padding: 18px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -118,10 +118,10 @@ nav a:hover, nav a.active {
     background: var(--surface);
 }
 
-/* Hero Section */
+/* Hero Section - pulled closer to header */
 .hero-wrap {
     position: relative;
-    padding-top: 32px;
+    padding-top: 8px;
     overflow: hidden;
 }
 
@@ -135,7 +135,7 @@ nav a:hover, nav a.active {
 }
 
 .hero-text {
-    padding-bottom: 90px;
+    padding-bottom: 64px;
 }
 
 .hero-text h1 {
@@ -162,7 +162,7 @@ nav a:hover, nav a.active {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    min-height: 460px;
+    min-height: 400px;
 }
 
 .hero-portrait img {
@@ -187,10 +187,10 @@ nav a:hover, nav a.active {
     display: block;
 }
 
-/* Tightly Packed Bento Grid */
+/* Tightly Packed Bento Grid - less gap before footer */
 .bento-section {
     background-color: var(--wave-1);
-    padding: 48px 0 88px;
+    padding: 40px 0 24px;
 }
 
 .bento-grid {
@@ -562,22 +562,22 @@ nav a:hover, nav a.active {
     margin-bottom: 12px;
 }
 
-/* Footer Waves + Peeking Mascot */
+/* Footer Waves + Bigger Peeking Mascot */
 .footer-waves {
     position: relative;
     background: var(--wave-1);
     line-height: 0;
     overflow: hidden;
-    padding-top: 72px; /* Room for the mascot to pop up above the wave */
+    padding-top: 56px;
 }
 
 .footer-peek-avatar {
     position: absolute;
-    bottom: 24px;
+    bottom: 18px;
     left: 16%;
-    width: 128px;
+    width: 175px;
     height: auto;
-    z-index: 1; /* Behind the wave SVGs */
+    z-index: 1;
     pointer-events: none;
     transform: translateY(78%) rotate(-6deg);
     transition: transform 0.14s ease-out;
@@ -587,7 +587,7 @@ nav a:hover, nav a.active {
 
 .footer-waves svg {
     position: relative;
-    z-index: 2; /* Sits in front of the mascot */
+    z-index: 2;
     width: 100%;
     height: 90px;
     display: block;
@@ -683,8 +683,8 @@ footer {
 @media (max-width: 640px) {
     .footer-peek-avatar {
         left: 8%;
-        width: 96px;
-        bottom: 28px;
+        width: 125px;
+        bottom: 22px;
     }
 }
 
