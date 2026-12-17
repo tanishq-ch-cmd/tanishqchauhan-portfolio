@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.png}" />
+    <link rel="icon" type="image/png" th:href="@{/favicon.png}" />
 </head>
 <body>
 <div class="container">
@@ -201,8 +203,12 @@
     </div>
 </section>
 
-<!-- LAYERED WAVE FOOTER -->
-<div class="footer-waves" aria-hidden="true">
+<!-- LAYERED WAVE FOOTER WITH PEEKING MASCOT -->
+<div class="footer-waves" id="footerPeekWrap" aria-hidden="true">
+    <img th:src="@{/images/peeking-mascot.png}"
+         alt="Tanishq clay mascot peeking"
+         class="footer-peek-avatar"
+         id="peekAvatar">
     <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path fill="var(--wave-2)" d="M0,40 C240,100 480,0 720,55 C960,110 1200,15 1440,60 L1440,120 L0,120 Z"></path>
         <path fill="var(--wave-3)" d="M0,72 C200,32 420,110 720,66 C1020,22 1220,96 1440,56 L1440,120 L0,120 Z"></path>
@@ -329,6 +335,32 @@
     modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('open');
     });
+    // Scroll-linked peeking mascot animation
+    (() => {
+        const wrap = document.getElementById('footerPeekWrap');
+        const avatar = document.getElementById('peekAvatar');
+        if (!wrap || !avatar) return;
+
+        function updatePeek() {
+            const rect = wrap.getBoundingClientRect();
+            const windowH = window.innerHeight;
+
+            // Starts emerging when footer wave enters bottom of screen
+            const raw = (windowH - rect.top) / 180;
+            const progress = Math.max(0, Math.min(1, raw));
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            // Slides from tucked behind the wave -> peeking up playfully
+            const translateY = 78 - eased * 78;
+            const rotate = -6 + eased * 10;
+
+            avatar.style.transform = `translateY(${translateY}%) rotate(${rotate}deg)`;
+        }
+
+        window.addEventListener('scroll', updatePeek, { passive: true });
+        window.addEventListener('resize', updatePeek);
+        updatePeek();
+    })();
 </script>
 </body>
 </html>
