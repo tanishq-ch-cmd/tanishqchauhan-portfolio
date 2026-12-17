@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanishq Chauhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <a th:href="@{/}" class="logo">Tanishq<span class="caret">^</span>Chauhan</a>
+        <nav>
+            <a th:href="@{/}" class="active">About</a>
+            <a href="https://timethread-production.up.railway.app" target="_blank" rel="noopener noreferrer">TimeThread</a>
+            <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer">Svalinn</a>
+            <a th:href="@{/cybersecurity}">Security</a>
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">🌙</button>
+        </nav>
+    </header>
+</div>
+
+<!-- HERO WITH PORTRAIT + LAYERED CLOUDS -->
+<section class="hero-wrap">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <h1>Hi there! I’m Tanishq.</h1>
+                <p>
+                    I’m a <strong>developer</strong> and <strong>Cyber Security Ambassador</strong> who loves building
+                    things from scratch—from real-time Java web apps to AES-256 encrypted proxies.
+                </p>
+                <p>
+                    I built <strong>TimeThread</strong> (Spring Boot, PostgreSQL, STOMP WebSockets) and
+                    <strong>Svalinn Proxy</strong>, and I’m aiming for Computer Science to go even deeper into
+                    backend architecture and systems security.
+                </p>
+            </div>
+            <div class="hero-portrait">
+                <img th:src="@{/images/tanishq-cutout.png}" alt="Tanishq Chauhan">
+            </div>
+        </div>
+    </div>
+
+    <div class="cloud-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="var(--wave-1)" d="M0,64 C120,20 240,100 360,55 C480,10 600,90 720,48 C840,6 960,88 1080,52 C1200,16 1320,86 1440,42 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- PLAYFUL INTERACTIVE BENTO GRID -->
+<section class="bento-section">
+    <div class="container">
+        <div class="bento-grid">
+
+            <!-- 1. Location Tile -->
+            <div class="tile span-2">
+                <div class="tile-visual">
+                    <div class="map-route">
+                        <span>📍 Meerut, IN</span>
+                        <div class="map-dots"></div>
+                        <span id="visitorCity">You</span>
+                    </div>
+                </div>
+                <p style="text-align: center;" id="distanceText">
+                    I’m based in <strong>Meerut, India</strong> (IST). Always up for late-night debugging sessions
+                    and building cool software.
+                </p>
+            </div>
+
+            <!-- 2. Leadership Card (With Animated Gold Medal sticking above!) -->
+            <div class="tile" style="padding-top: 32px;">
+                <svg class="medal-badge" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18 0 L32 24 L24 28 L10 0 Z" fill="#ef4444"/>
+                    <path d="M46 0 L32 24 L40 28 L54 0 Z" fill="#dc2626"/>
+                    <circle cx="32" cy="44" r="20" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                    <circle cx="32" cy="44" r="14" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5"/>
+                    <path d="M32 34 L34.8 40.5 L42 41.2 L36.5 45.8 L38.2 52.8 L32 49 L25.8 52.8 L27.5 45.8 L22 41.2 L29.2 40.5 Z" fill="#fef3c7"/>
+                </svg>
+                <p style="text-align: center;">
+                    Climbed up to <strong>House Captain</strong> of <strong>Aloysius House</strong> from
+                    <strong>House Prefect</strong>.
+                </p>
+                <button type="button" class="read-more-btn" id="openLeadershipModal" style="align-self: center;">
+                    Read story →
+                </button>
+            </div>
+
+            <!-- 3. Pronunciation Tile -->
+            <div class="tile pronounce-btn" id="speakBtn" title="Click to hear it">
+                <div class="ipa">
+                    <span>tə-nishk</span>
+                    <span style="font-size: 1.05rem;">🔊</span>
+                </div>
+                <p>My name is pronounced <span class="highlight-blue">"tuh-nishk"</span>.</p>
+                <p style="font-size: 0.78rem; margin-top: 6px;">Click to hear it.</p>
+            </div>
+
+            <!-- 4. Bigger Pressable JAVA Keycaps Tile -->
+            <div class="tile span-2" style="justify-content: center; gap: 20px;">
+                <div class="keycaps keycaps-lg">
+                    <div class="keycap keycap-lg">J</div>
+                    <div class="keycap keycap-lg">A</div>
+                    <div class="keycap keycap-lg">V</div>
+                    <div class="keycap keycap-lg">A</div>
+                </div>
+                <p style="text-align: center;">
+                    My main backend stack is <strong>Java 21 + Spring Boot 3</strong> with PostgreSQL,
+                    Thymeleaf, and STOMP WebSockets. Scored <span class="highlight-pink">95/100</span> in ISC CS.
+                </p>
+            </div>
+
+            <!-- 5. Buff Stickman / Gym Freak Tile -->
+            <div class="tile height-tile" title="Hover to flex!">
+                <svg class="stickman-svg" width="52" height="88" viewBox="0 0 56 92" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="28" cy="14" r="9"/>
+                    <line x1="28" y1="23" x2="28" y2="56"/>
+                    <path class="arm-flex" d="M28 34 L14 34 L11 22"/>
+                    <path class="arm-flex" d="M28 34 L42 34 L45 22"/>
+                    <circle class="bicep-bump" cx="18" cy="30" r="4.5" fill="var(--accent)" stroke="none"/>
+                    <circle class="bicep-bump" cx="38" cy="30" r="4.5" fill="var(--accent)" stroke="none"/>
+                    <line x1="28" y1="56" x2="17" y2="84"/>
+                    <line x1="28" y1="56" x2="39" y2="84"/>
+                </svg>
+                <p>
+                    <strong>5'9" tall</strong> and a bit of a <strong>gym freak</strong>. Always pushing to get stronger and build lean muscle.
+                </p>
+            </div>
+
+            <!-- 6. Projects Highlight Tile (External Links + Logos) -->
+            <div class="tile span-2-row">
+                <div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent-green); margin-bottom: 12px;">
+                        // SELECTED BUILDS
+                    </div>
+
+                    <!-- TimeThread -->
+                    <a href="https://timethread-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="build-header-link">
+                        <img th:src="@{/images/timethread-logo.png}" alt="TimeThread logo" class="build-logo"
+                             onerror="this.style.display='none'">
+                        <h3>TimeThread ↗</h3>
+                    </a>
+                    <p>
+                        Collaborative student planner with real-time encrypted group & DM chat,
+                        schedule-finder algorithm, and Railway Postgres.
+                    </p>
+                    <a href="https://timethread-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="tile-link">
+                        Visit live site →
+                    </a>
+
+                    <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;">
+
+                    <!-- Svalinn Proxy -->
+                    <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer" class="build-header-link">
+                        <span class="build-logo-svg" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <rect x="9" y="10" width="6" height="5" rx="1"/>
+                                <path d="M10 10V8a2 2 0 1 1 4 0v2"/>
+                            </svg>
+                        </span>
+                        <h3>Svalinn Proxy ↗</h3>
+                    </a>
+                    <p>
+                        Peer-to-peer network containment & cryptographic proxy using AES-256 and RSA-2048.
+                    </p>
+                    <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer" class="tile-link">
+                        View on GitHub →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 7. Compact Live Base64 Wire Preview -->
+            <div class="tile span-2 tile-compact">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">
+                    LIVE PAYLOAD PREVIEW
+                </div>
+                <input type="text" id="wireInput" value="hello from tanishqchauhan.in"
+                       style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; margin-bottom: 8px; outline: none;">
+                <div id="wireOut" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent-green); word-break: break-all;"></div>
+            </div>
+
+            <!-- 8. Cybersecurity Tile (Bigger Shield SVG) -->
+            <div class="tile" style="justify-content: center; align-items: center; gap: 14px; text-align: center;">
+                <div class="shield-badge" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="rgba(97, 218, 251, 0.14)" stroke="var(--accent-blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <p>
+                    Served as a <strong>Cyber Security Ambassador</strong>—focused on safe networks and cyber awareness.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LAYERED WAVE FOOTER -->
+<div class="footer-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="var(--wave-2)" d="M0,40 C240,100 480,0 720,55 C960,110 1200,15 1440,60 L1440,120 L0,120 Z"></path>
+        <path fill="var(--wave-3)" d="M0,72 C200,32 420,110 720,66 C1020,22 1220,96 1440,56 L1440,120 L0,120 Z"></path>
+    </svg>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a th:href="@{/}" class="logo">Tanishq<span class="caret">^</span>Chauhan</a>
+                <p>Say hi or reach out about software engineering, security, or collaborating on a build.</p>
+                <div class="newsletter-box">
+                    <input type="text" id="emailCopy" value="tanishqchauhan9393@gmail.com" readonly>
+                    <a id="emailSendBtn"
+                       href="mailto:tanishqchauhan9393@gmail.com?subject=Hello%20Tanishq!"
+                       title="Send an email"
+                       style="background: var(--accent-yellow); color: #0f172a; padding: 0 16px; display: grid; place-items: center; font-weight: 800; text-decoration: none; font-size: 1rem;">
+                        →
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Projects</h4>
+                <a href="https://timethread-production.up.railway.app" target="_blank" rel="noopener noreferrer">TimeThread</a>
+                <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer">Svalinn Proxy</a>
+                <a th:href="@{/cybersecurity}">Cybersecurity</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/tanishq-chauhan-b9ab332b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.instagram.com/tanishqqchauhann/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Tanishq Chauhan</span>
+            <span>Java 21 · Spring Boot · Thymeleaf</span>
+        </div>
+    </div>
+</footer>
+
+<!-- LEADERSHIP STORY MODAL -->
+<div class="modal-backdrop" id="leadershipModal">
+    <div class="modal-card">
+        <button type="button" class="modal-close" id="closeLeadershipModal" aria-label="Close">×</button>
+        <div class="modal-tag">Aloysius House · Student Council</div>
+        <h3>From House Prefect to House Captain</h3>
+        <p>
+            I started on the Student Council at St. Patrick’s Academy as a <strong>House Prefect</strong> in Class 9,
+            learning how to organize teams, keep everyone aligned, and show up reliably.
+        </p>
+        <p>
+            In Class 11, I stepped up as <strong>Vice-Captain of Aloysius House</strong>—and together we pulled off
+            an unforgettable win to lift the overall <strong>Meraki championship trophy</strong> in a house that had never won before.
+        </p>
+        <p>
+            By Class 12, I climbed to <strong>House Captain</strong>, leading our house from the front, managing
+            events and participation, and finishing as runner-up at Meraki. It taught me how real leadership is
+            built through consistency, trust, and lifting the people around you.
+        </p>
+    </div>
+</div>
+
+<script>
+    // Dark / Light toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'dark';
+    if (saved === 'light') {
+        root.setAttribute('data-theme', 'light');
+        toggleBtn.textContent = '☀️';
+    }
+    toggleBtn.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            root.removeAttribute('data-theme');
+            toggleBtn.textContent = '🌙';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            root.setAttribute('data-theme', 'light');
+            toggleBtn.textContent = '☀️';
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // Pronunciation card
+    document.getElementById('speakBtn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) {
+            const u = new SpeechSynthesisUtterance('Tanishq');
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+        }
+    });
+
+    // Live Base64 payload preview
+    const wireIn = document.getElementById('wireInput');
+    const wireOut = document.getElementById('wireOut');
+    function renderWire() {
+        const val = wireIn.value || ' ';
+        wireOut.textContent = 'B64 -> ' + btoa(unescape(encodeURIComponent(val)));
+    }
+    wireIn.addEventListener('input', renderWire);
+    renderWire();
+
+    // Redirect to email / mail app on Enter key
+    document.getElementById('emailCopy').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            window.location.href = 'mailto:tanishqchauhan9393@gmail.com?subject=Hello%20Tanishq!';
+        }
+    });
+
+    // Leadership Story Modal
+    const modal = document.getElementById('leadershipModal');
+    document.getElementById('openLeadershipModal').addEventListener('click', () => {
+        modal.classList.add('open');
+    });
+    document.getElementById('closeLeadershipModal').addEventListener('click', () => {
+        modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+    });
+</script>
+</body>
+</html>

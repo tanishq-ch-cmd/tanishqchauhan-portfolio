@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity — Tanishq Chauhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <a th:href="@{/}" class="logo">Tanishq<span class="caret">^</span>Chauhan</a>
+        <nav>
+            <a th:href="@{/}">About</a>
+            <a href="https://timethread-production.up.railway.app" target="_blank" rel="noopener noreferrer">TimeThread</a>
+            <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer">Svalinn</a>
+            <a th:href="@{/cybersecurity}" class="active">Security</a>
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">🌙</button>
+        </nav>
+    </header>
+</div>
+
+<!-- HERO -->
+<section class="hero-wrap">
+    <div class="container">
+        <div style="padding: 36px 0 92px; max-width: 680px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-blue); margin-bottom: 12px;">
+                // SECURITY & CRYPTOGRAPHY
+            </div>
+            <h1 style="font-size: clamp(2.2rem, 5vw, 3.2rem); font-family: 'Outfit', sans-serif; line-height: 1.1; margin-bottom: 18px;">
+                Cyber Security Lab
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">
+                Notes from serving as a <strong>Cyber Security Ambassador</strong> at St. Patrick’s Academy,
+                combined with what I’m building around encryption and network containment.
+            </p>
+        </div>
+    </div>
+
+    <div class="cloud-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="var(--wave-1)" d="M0,64 C120,20 240,100 360,55 C480,10 600,90 720,48 C840,6 960,88 1080,52 C1200,16 1320,86 1440,42 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- SECURITY BENTO GRID -->
+<section class="bento-section">
+    <div class="container">
+        <div class="bento-grid">
+
+            <!-- 1. Ambassador Role -->
+            <div class="tile span-2">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue); margin-bottom: 10px;">
+                    // AMBASSADOR
+                </div>
+                <h3 style="margin-bottom: 8px;">Teaching practical cyber hygiene</h3>
+                <p>
+                    As a <strong>Cyber Security Ambassador</strong>, I focused on the everyday habits that stop most
+                    real-world attacks before they happen: recognizing phishing links, locking down accounts with 2FA,
+                    and avoiding sketchy public Wi-Fi habits.
+                </p>
+            </div>
+
+            <!-- 2. Svalinn Proxy Summary -->
+            <div class="tile span-2">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-green); margin-bottom: 10px;">
+                    // BUILD
+                </div>
+                <h3 style="margin-bottom: 8px;">Svalinn Proxy</h3>
+                <p>
+                    A peer-to-peer network containment experiment combining <strong>AES-256</strong> for fast payload
+                    encryption with <strong>RSA-2048</strong> for key exchange.
+                </p>
+                <a href="https://github.com/tanishq-ch-cmd" target="_blank" rel="noopener noreferrer" class="tile-link">
+                    Explore on GitHub →
+                </a>
+            </div>
+
+            <!-- 3. Interactive Password Strength Toy -->
+            <div class="tile span-2">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-yellow); margin-bottom: 8px;">
+                    // INTERACTIVE CHECK (STAYS IN YOUR BROWSER)
+                </div>
+                <h3 style="margin-bottom: 10px;">Test a fake password</h3>
+                <input type="text" id="pwInput" placeholder="Try: Coffee!2026_Meerut"
+                       style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; margin-bottom: 12px; outline: none;">
+                <div style="height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-bottom: 8px;">
+                    <div id="pwBar" style="height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease, background-color 0.25s ease;"></div>
+                </div>
+                <p id="pwFeedback" style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">
+                    Type something to see strength score.
+                </p>
+            </div>
+
+            <!-- 4. Quick Checklist -->
+            <div class="tile span-2">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); margin-bottom: 10px;">
+                    // BASICS I STICK TO
+                </div>
+                <p style="margin-bottom: 8px;"><strong>1. Passphrases > Passwords</strong> — Length beats weird symbols every time.</p>
+                <p style="margin-bottom: 8px;"><strong>2. Turn on 2FA</strong> — App-based authenticators over SMS whenever possible.</p>
+                <p><strong>3. Verify the sender</strong> — Always check the actual domain before clicking login links.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="var(--wave-2)" d="M0,40 C240,100 480,0 720,55 C960,110 1200,15 1440,60 L1440,120 L0,120 Z"></path>
+        <path fill="var(--wave-3)" d="M0,72 C200,32 420,110 720,66 C1020,22 1220,96 1440,56 L1440,120 L0,120 Z"></path>
+    </svg>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none;">
+            <span>© 2026 Tanishq Chauhan</span>
+            <a th:href="@{/}" style="color: var(--accent-blue); text-decoration: none;">← Back to About</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Dark / Light toggle (syncs with homepage)
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    if ((localStorage.getItem('theme') || 'dark') === 'light') {
+        root.setAttribute('data-theme', 'light');
+        toggleBtn.textContent = '☀️';
+    }
+    toggleBtn.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        root.toggleAttribute('data-theme', !isLight);
+        if (!isLight) root.setAttribute('data-theme', 'light');
+        toggleBtn.textContent = isLight ? '🌙' : '☀️';
+        localStorage.setItem('theme', isLight ? 'dark' : 'light');
+    });
+
+    // Simple client-side password strength meter
+    const pwInput = document.getElementById('pwInput');
+    const pwBar = document.getElementById('pwBar');
+    const pwFeedback = document.getElementById('pwFeedback');
+    pwInput.addEventListener('input', () => {
+        const val = pwInput.value;
+        if (!val) {
+            pwBar.style.width = '0%';
+            pwFeedback.textContent = 'Type something to see strength score.';
+            return;
+        }
+        let score = 0;
+        if (val.length >= 8) score += 25;
+        if (val.length >= 14) score += 25;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 20;
+        if (/\d/.test(val)) score += 15;
+        if (/[^A-Za-z0-9]/.test(val)) score += 15;
+
+        pwBar.style.width = score + '%';
+        if (score < 45) {
+            pwBar.style.backgroundColor = '#ef4444';
+            pwFeedback.textContent = 'Weak — add more length and variety.';
+        } else if (score < 80) {
+            pwBar.style.backgroundColor = '#ffd166';
+            pwFeedback.textContent = 'Decent — longer passphrases are even stronger.';
+        } else {
+            pwBar.style.backgroundColor = '#5eead4';
+            pwFeedback.textContent = 'Strong — solid mix of length and characters.';
+        }
+    });
+</script>
+</body>
+</html>
